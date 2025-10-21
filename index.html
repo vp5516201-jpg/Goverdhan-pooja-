@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goverdhan Pooja Greetings</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a001a, #000033);
+            color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2.5);
+                opacity: 0;
+                box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.5),
+                            0 0 20px 10px rgba(255, 255, 0, 0.4),
+                            0 0 30px 15px rgba(255, 0, 0, 0.3),
+                            0 0 40px 20px rgba(0, 0, 255, 0.2);
+            }
+        }
+
+        .container {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+            text-align: center;
+            max-width: 90%;
+            width: 500px;
+            box-sizing: border-box;
+            border: 2px solid gold;
+            animation: pulse 2s infinite alternate;
+            z-index: 10;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+            }
+            100% {
+                transform: scale(1.02);
+                box-shadow: 0 0 45px rgba(255, 215, 0, 1);
+            }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8em;
+            color: #ffeb3b;
+            text-shadow: 0 0 10px #ffeb3b, 0 0 20px #ffc107, 0 0 30px #ffa000;
+            margin-bottom: 20px;
+            animation: glow 1.5s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px #ffeb3b, 0 0 20px #ffc107, 0 0 30px #ffa000; }
+            100% { text-shadow: 0 0 15px #ffeb3b, 0 0 25px #ffc107, 0 0 40px #ffa000, 0 0 50px #ff8000; }
+        }
+
+        .gif-container {
+            margin-bottom: 25px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            max-width: 100%;
+            height: auto;
+            display: inline-block; /* To make it centered in its container */
+        }
+
+        .gif-container img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+            color: #e0e0e0;
+        }
+
+        input[type="text"] {
+            width: calc(100% - 20px);
+            padding: 12px;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            background-color: #333;
+            color: #fff;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ffeb3b;
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+        }
+
+        button {
+            background-color: #ff8c00;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.5);
+        }
+
+        button:hover {
+            background-color: #ff9900;
+            transform: translateY(-2px);
+        }
+
+        .share-link-container {
+            margin-top: 25px;
+            display: none; /* Hidden by default */
+        }
+
+        #shareableLink {
+            background-color: #222;
+            color: #00ff00;
+            padding: 10px;
+            border-radius: 5px;
+            word-break: break-all;
+            margin-top: 10px;
+            display: inline-block;
+            font-family: monospace;
+            border: 1px dashed #00cc00;
+            cursor: pointer;
+            user-select: all;
+        }
+
+        .whatsapp-share-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #25d366;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.5);
+            display: none; /* Hidden by default */
+        }
+
+        .whatsapp-share-button:hover {
+            background-color: #1da851;
+            transform: translateY(-2px);
+        }
+
+        .whatsapp-share-button img {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            .container {
+                padding: 15px;
+            }
+            input[type="text"], button {
+                padding: 10px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="greetingHeadline">Goverdhan Pooja</h1>
+
+        <div class="gif-container">
+            <img src="https://media.tenor.com/xDWPAsqnurMAAAAM/govardhan-puja-annakut-puja.gif" alt="Goverdhan Pooja Animated GIF">
+        </div>
+
+        <div class="input-group">
+            <label for="userName">Enter your name to personalize:</label>
+            <input type="text" id="userName" placeholder="Your Name">
+        </div>
+
+        <button onclick="generateLink()">OK</button>
+
+        <div class="share-link-container" id="shareLinkContainer">
+            <p>Share this personalized greeting:</p>
+            <span id="shareableLink" onclick="copyLink()"></span>
+        </div>
+
+        <a href="#" class="whatsapp-share-button" id="whatsappShareButton" target="_blank" rel="noopener noreferrer">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Logo">
+            Share on WhatsApp
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromName = urlParams.get('from');
+            const headline = document.getElementById('greetingHeadline');
+            const userNameInput = document.getElementById('userName');
+
+            if (fromName) {
+                headline.textContent = `Happy Goverdhan Pooja from ${decodeURIComponent(fromName)}`;
+                // Pre-fill the input box with the sender's name for easy re-sharing
+                userNameInput.value = fromName;
+            } else if (urlParams.get('from-Ashutosh') !== null) { // Specific check for 'from-Ashutosh' query
+                headline.textContent = 'Happy Diwali from Rahul'; // As per requirement
+            } else {
+                headline.textContent = 'Goverdhan Pooja';
+            }
+
+            // Firework effects
+            function createFirework() {
+                const firework = document.createElement('div');
+                firework.classList.add('firework');
+                document.body.appendChild(firework);
+
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight * 0.7; /* Limit to upper 70% */
+
+                firework.style.left = `${x}px`;
+                firework.style.top = `${y}px`;
+
+                const colors = ['#ffeb3b', '#ffc107', '#ffa000', '#ff8c00', '#ff6f00', '#ff4d00', '#ff0000', '#ffa500'];
+                firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+                setTimeout(() => {
+                    firework.remove();
+                }, 1000);
+            }
+
+            function launchFireworks() {
+                for (let i = 0; i < 5; i++) { // Launch multiple fireworks at once
+                    setTimeout(createFirework, i * 100);
+                }
+            }
+
+            // Initial fireworks on load
+            launchFireworks();
+
+            // Repeat fireworks every 3 seconds
+            setInterval(launchFireworks, 3000);
+        });
+
+        function generateLink() {
+            const userName = document.getElementById('userName').value.trim();
+            const shareLinkContainer = document.getElementById('shareLinkContainer');
+            const shareableLinkSpan = document.getElementById('shareableLink');
+            const whatsappShareButton = document.getElementById('whatsappShareButton');
+
+            let baseUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
+            let shareUrl = baseUrl;
+
+            if (userName) {
+                shareUrl += `?from=${encodeURIComponent(userName)}`;
+            }
+
+            shareableLinkSpan.textContent = shareUrl;
+            shareLinkContainer.style.display = 'block'; // Show the link container
+
+            // WhatsApp share functionality
+            whatsappShareButton.href = `https://wa.me/?text=${encodeURIComponent(`Happy Goverdhan Pooja! Check out this personalized greeting: ${shareUrl}`)}`;
+            whatsappShareButton.style.display = 'flex'; // Show the WhatsApp button
+
+            // Attempt to use Web Share API on mobile
+            if (navigator.share) {
+                whatsappShareButton.onclick = (event) => {
+                    event.preventDefault(); // Prevent default WhatsApp link behavior
+                    navigator.share({
+                        title: 'Goverdhan Pooja Greetings',
+                        text: `Happy Goverdhan Pooja! Check out this personalized greeting:`,
+                        url: shareUrl,
+                    }).catch((error) => console.error('Error sharing', error));
+                };
+            }
+        }
+
+        function copyLink() {
+            const shareableLinkSpan = document.getElementById('shareableLink');
+            const linkText = shareableLinkSpan.textContent;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(linkText)
+                    .then(() => {
+                        alert('Link copied to clipboard!');
+                    })
+                    .catch(err => {
+                        console.error('Failed to copy text: ', err);
+                        fallbackCopyTextToClipboard(linkText);
+                    });
+            } else {
+                fallbackCopyTextToClipboard(linkText);
+            }
+        }
+
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed"; // Avoid scrolling to bottom
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                const successful = document.execCommand('copy');
+                const msg = successful ? 'successful' : 'unsuccessful';
+                alert('Link copied to clipboard!');
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+                alert('Could not copy link. Please manually copy from the box.');
+            }
+            document.body.removeChild(textArea);
+        }
+    </script>
+<a href="" rel="nofollow"><img alt="banner" src="https://landings-cdn.adsterratech.com/referralBanners/gif/700x90_adsterra_reff.gif" /></a>
+</body>
+</html>
